@@ -19,13 +19,13 @@ function phaseReached(currentPhaseKey, targetPhaseKey) {
   return (PHASE_ORDER[currentPhaseKey] ?? 0) >= (PHASE_ORDER[targetPhaseKey] ?? 0);
 }
 
-function toDate(s) {
-  return new Date(`${s}T00:00:00-04:00`); // Eastern time (Kitchener-Waterloo)
+function toDate(s, time = '00:00:00') {
+  return new Date(`${s}T${time}-04:00`); // Eastern time (Kitchener-Waterloo)
 }
 
 function currentWeek(now = new Date()) {
   for (const w of SCHEDULE) {
-    if (now >= toDate(w.start) && now <= toDate(w.end + 'T23:59:59')) return w;
+    if (now >= toDate(w.start) && now <= toDate(w.end, '23:59:59')) return w;
   }
   if (now < toDate(SCHEDULE[0].start)) return { key: 'pre', phase: 'pre', label: 'Not started yet' };
   return { key: 'post', phase: 'post', label: 'Tournament complete' };
