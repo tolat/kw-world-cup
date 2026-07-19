@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Apex Cup — KW World Cup</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stadium-glow"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">🏆</div>
+      <div class="hero-text">
+        <p class="hero-eyebrow">Solve Energy</p>
+        <p class="hero-tagline">An Apex Cup Event</p>
+        <h1>KW World Cup</h1>
+        <p class="hero-sub">Season 4</p>
+      </div>
+      <div class="hero-prize">
+        <img class="prize-image" src="images/speedmaster.png" alt="Omega Speedmaster" />
+        <div class="prize-text">
+          <span class="prize-label">Champion's Prize</span>
+          <span class="prize-name">Omega Speedmaster</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-status" id="status-bar">
+      <span id="phase-label" class="phase-pill">Loading…</span>
+      <span id="demo-pill" class="demo-pill hidden">DEMO DATA</span>
+      <span id="synced-label" class="synced-label"></span>
+      <button id="sync-btn" class="sync-btn">Sync now</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="groups">Group Stage</button>
+    <button class="tab-btn" data-tab="bracket">Knockout Bracket</button>
+    <button class="tab-btn" data-tab="rules">Rules</button>
+  </nav>
+
+  <main>
+    <section id="tab-groups" class="tab-panel active">
+      <div id="groups-grid" class="groups-grid"></div>
+    </section>
+
+    <section id="tab-bracket" class="tab-panel">
+      <div id="bracket" class="bracket"></div>
+    </section>
+
+    <section id="tab-rules" class="tab-panel">
+      <div class="rules-card">
+        <h2>How the Apex Cup works</h2>
+        <h3>Phase 1 — Group Stage (Jul 19 – Aug 8)</h3>
+        <p>27 reps split into 6 groups. Every week, rank in your group by sold revenue with deposits collected: 1st = 3 pts, 2nd = 1 pt, 3rd/4th/5th = 0 pts. After 3 weeks, the top 2 per group (tiebreak: higher 3-week cumulative revenue) advance. 12 move on.</p>
+        <h3>Phase 2 — Knockout Stage (Aug 9 – Aug 29)</h3>
+        <p>Round of 12 (Aug 9–15): seeded head-to-head by group-stage rank (#1 vs #12, #2 vs #11, ... #6 vs #7), higher revenue that week advances. 6 move on.<br />
+        Quarter-Finals (Aug 16–22): the 6 winners are re-seeded by their original rank and paired the same way (#1 vs #6, #2 vs #5, #3 vs #4). The 3 winners advance, plus a Wildcard — whichever of the 3 losers had the highest revenue that week also advances.<br />
+        Semi-Finals (Aug 16–22): the best-seeded Quarter-Final winner plays the Wildcard; the other two winners play each other. 2 finalists.<br />
+        The Final (Aug 23–29): the top two finalists, one match, higher revenue wins the Speedmaster.</p>
+        <h3>The rules</h3>
+        <p>One metric the whole way: sold revenue with deposits collected, Saturday to Friday each week. No deposit = doesn't count. Cancelled deals get clawed back. Scores come straight from Notion — no self-reporting. Saves don't count. Disputes must be raised within 24 hours of weekly close.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Live from the Apex Cup Notion database. Standings refresh automatically each morning.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

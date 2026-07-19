@@ -1,0 +1,506 @@
+:root {
+  --bg: #0b0e1a;
+  --bg-alt: #121729;
+  --panel: #161d33;
+  --panel-2: #1d2540;
+  --line: #2a3357;
+  --gold: #f2c94c;
+  --gold-deep: #d4a017;
+  --green: #2fbf71;
+  --red: #e5484d;
+  --text: #eef1fb;
+  --text-dim: #9aa3c7;
+  --group-a: #f5b942;
+  --group-b: #f2994a;
+  --group-c: #4cd97b;
+  --group-d: #3d8bf0;
+  --group-e: #a15be0;
+  --group-f: #22d3c5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  background: radial-gradient(ellipse at top, #16204a 0%, var(--bg) 55%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.stadium-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% -10%, rgba(242, 201, 76, 0.10), transparent 40%),
+    radial-gradient(circle at 85% 0%, rgba(86, 204, 242, 0.08), transparent 40%);
+  z-index: 0;
+}
+
+header.hero {
+  position: relative;
+  z-index: 1;
+  padding: 28px 24px 0;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(242,201,76,0.06), transparent);
+}
+
+.hero-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.hero-badge {
+  font-size: 44px;
+  filter: drop-shadow(0 0 12px rgba(242,201,76,0.6));
+}
+
+.hero-eyebrow {
+  margin: 0;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero-tagline {
+  position: relative;
+  margin: 2px 0 10px;
+  padding-bottom: 8px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.hero-tagline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.hero-text h1 {
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: 3px;
+  font-weight: 900;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fff 10%, var(--gold) 55%, var(--gold-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.35);
+}
+
+.hero-sub {
+  margin: 4px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero-prize {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--gold-deep);
+  border-radius: 10px;
+  padding: 8px 16px;
+  background: rgba(242, 201, 76, 0.08);
+}
+
+.prize-image {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: radial-gradient(circle, #f4f1e8, #ddd6c2);
+  padding: 5px;
+  box-shadow: 0 0 0 1px var(--gold-deep), 0 2px 8px rgba(0,0,0,0.35);
+}
+
+.prize-text {
+  text-align: right;
+}
+
+.prize-label {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+}
+
+.prize-name {
+  display: block;
+  font-weight: 700;
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.hero-status {
+  max-width: 1320px;
+  margin: 18px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.phase-pill {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.demo-pill {
+  background: rgba(229, 72, 77, 0.15);
+  border: 1px solid var(--red);
+  color: #ff9a9d;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hidden { display: none !important; }
+
+.synced-label {
+  color: var(--text-dim);
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.sync-btn {
+  background: var(--gold);
+  color: #1a1400;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 13px;
+}
+.sync-btn:hover { background: #ffd766; }
+.sync-btn:disabled { opacity: 0.6; cursor: default; }
+
+nav.tabs {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  gap: 6px;
+  padding: 18px 24px 0;
+}
+
+.tab-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  padding: 10px 18px;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tab-btn.active {
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--gold-deep);
+  border-bottom: 1px solid var(--panel);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.groups-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 860px) {
+  .groups-grid { grid-template-columns: 1fr; }
+}
+
+.group-card {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.25) inset;
+}
+
+.group-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  margin: 10px;
+  border-radius: 6px;
+  clip-path: polygon(2% 0, 98% 0, 100% 50%, 98% 100%, 2% 100%, 0 50%);
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #0b0e1a;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.25);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.table-scroll::-webkit-scrollbar { height: 8px; }
+.table-scroll::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+table.rep-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.new-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: var(--green);
+  color: #06210f;
+  vertical-align: middle;
+}
+
+table.rep-table th, table.rep-table td {
+  padding: 9px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+table.rep-table th:first-child, table.rep-table td:first-child,
+table.rep-table th:nth-child(2), table.rep-table td:nth-child(2) {
+  text-align: left;
+}
+
+table.rep-table thead th {
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+tr.qualified { background: rgba(47, 191, 113, 0.08); }
+tr.qualified td:first-child::before { content: "✓ "; color: var(--green); }
+tr.tbd-row { opacity: 0.5; font-style: italic; }
+
+.pos-badge {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--panel-2);
+}
+.pos-badge.p1 { background: var(--gold); color: #1a1400; }
+.pos-badge.p2 { background: #c0c6de; color: #1a1400; }
+
+.bracket {
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  padding-bottom: 20px;
+}
+
+.bracket-round {
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Fixed-height header so every column's matches start at the same Y
+   position, regardless of whether that round's note is 0, 1, or 2 lines. */
+.round-header {
+  min-height: 62px;
+  margin-bottom: 6px;
+}
+
+.round-header h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  margin: 0 0 4px;
+}
+
+/* This is what makes it read as a real bracket: each column's matches are
+   centered vertically within the shared column height (set by whichever
+   column - Round of 12 - has the most cards), so things visually funnel
+   down toward the Final instead of all hugging the top. */
+.round-matches {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.match-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.match-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.match-row.winner { font-weight: 800; color: var(--gold); }
+.match-row .seed {
+  color: var(--text-dim);
+  font-size: 11px;
+  margin-right: 6px;
+}
+
+.tbd-card { opacity: 0.55; }
+.tbd-card .match-row { font-style: italic; }
+
+.wc-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: var(--group-e);
+  color: #06210f;
+  vertical-align: middle;
+}
+
+.wildcard-card {
+  border-style: dashed;
+  border-color: var(--group-e);
+}
+
+.wildcard-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--group-e);
+  margin-bottom: 4px;
+}
+
+.match-vs {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.final-four-card, .semis-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.semis-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.semis-row:last-child { border-bottom: none; }
+.semis-row.finalist { color: var(--gold); font-weight: 800; }
+.semis-row.eliminated { opacity: 0.5; }
+
+.champion-card {
+  background: linear-gradient(160deg, rgba(242,201,76,0.18), var(--panel));
+  border: 1px solid var(--gold-deep);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+}
+
+.champion-card .trophy { font-size: 40px; }
+.champion-card .champ-name {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--gold);
+  margin: 6px 0 2px;
+}
+.champion-card .champ-sub {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.empty-note {
+  color: var(--text-dim);
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.rules-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  line-height: 1.6;
+  max-width: 760px;
+}
+.rules-card h2 { color: var(--gold); margin-top: 0; }
+.rules-card h3 { color: var(--text); font-size: 15px; margin-bottom: 4px; }
+.rules-card p { color: var(--text-dim); margin-top: 4px; }
+
+footer {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 12px;
+  padding: 30px 24px 40px;
+}
+
+@media (max-width: 600px) {
+  .hero-inner { gap: 10px; }
+  .hero-text h1 { font-size: 26px; }
+  .hero-prize { margin-left: 0; text-align: left; }
+}
